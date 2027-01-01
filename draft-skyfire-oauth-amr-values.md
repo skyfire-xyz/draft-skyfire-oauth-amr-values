@@ -166,13 +166,18 @@ app:
 
 {:vspace}
 bg:
-: Background Authentication (Silent network authentication of phone number, device recognition, geo-location, etc.)
+: Background Authentication (Silent network authentication of phone number, device recognition, etc.)
 
-  The "sna" value ({{snaMethod}}) identifies one specific background method
-  and is a subset of this value.
-  Geo-location is separately registered as "geo"
-  and device recognition is within the scope of "rba",
-  both in {{RFC8176}}.
+  The "dev" ({{devMethod}}) and "sna" ({{snaMethod}}) values
+  identify specific background methods and are subsets of this value.
+
+## "dev" (Silent Device Recognition) Method {#devMethod}
+
+{:vspace}
+dev:
+: Silent Device Recognition.
+  Silent verification that a device used is known to be associated with the user.
+  Device recognition is within the scope of "rba" (risk-based authentication) {{RFC8176}}.
 
 ## "sna" (Silent Network Authentication) Method {#snaMethod}
 
@@ -382,6 +387,13 @@ established by {{RFC8176}}.
 * Change Controller: IETF
 * Specification Document(s): {{bgMethod}} of this specification
 
+### "dev" Method
+
+* Authentication Method Reference Name: dev
+* Authentication Method Reference Description: Silent Device Recognition
+* Change Controller: IETF
+* Specification Document(s): {{devMethod}} of this specification
+
 ### "sna" Method
 
 * Authentication Method Reference Name: sna
@@ -539,6 +551,7 @@ Synced passkey:
 We would like to thank
 Jean Diaconu,
 Max Gerber,
+Bjorn Hjelm,
 and
 Rob Zagarella
 for their contributions to the specification.
@@ -548,6 +561,11 @@ for their contributions to the specification.
 {: numbered="false"}
 
 [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+-04
+
+* Fix #14: Added new "dev" (Silent Device Recognition) value.
+* Fix #15: Removed geolocation from "bg" (Background Authentication) description.
 
 -03
 
