@@ -6,11 +6,11 @@ Web Authorization Protocol                                    A. Agarwal
 Internet-Draft                                      Skyfire Systems Inc.
 Updates: 8176 (if approved)                                     M. Jones
 Intended status: Standards Track                  Self-Issued Consulting
-Expires: 6 May 2027                                               N. Ali
+Expires: 5 July 2027                                              N. Ali
                                                                 Experian
                                                                S. Thumma
                                                                   Akamai
-                                                         2 November 2026
+                                                          1 January 2027
 
 
            Additional Authentication Method Reference Values
@@ -51,11 +51,11 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 5 July 2027.
 
 Copyright Notice
 
-   Copyright (c) 2026 IETF Trust and the persons identified as the
+   Copyright (c) 2027 IETF Trust and the persons identified as the
    document authors.  All rights reserved.
 
    This document is subject to BCP 78 and the IETF Trust's Legal
@@ -74,15 +74,16 @@ Table of Contents
    3.  Authentication Method Reference Values
      3.1.  "app" (Authenticator App) Method
      3.2.  "bg" (Background Authentication) Method
-     3.3.  "sna" (Silent Network Authentication) Method
-     3.4.  "email" (E-mail Channel) Method
-     3.5.  "code" (Code provided to and entered by user) Method
-     3.6.  "url" (URL provided to and clicked on by user) Method
-     3.7.  "push" (Push notification to mobile phone) Method
-     3.8.  "facliv" (Facial Liveness Check) Method
-     3.9.  "passkey" (Passkey) Method
-     3.10. "mdc" (Multi-Device Credential) Method
-     3.11. "uv" (User Verification) Method
+     3.3.  "dev" (Silent Device Recognition) Method
+     3.4.  "sna" (Silent Network Authentication) Method
+     3.5.  "email" (E-mail Channel) Method
+     3.6.  "code" (Code provided to and entered by user) Method
+     3.7.  "url" (URL provided to and clicked on by user) Method
+     3.8.  "push" (Push notification to mobile phone) Method
+     3.9.  "facliv" (Facial Liveness Check) Method
+     3.10. "passkey" (Passkey) Method
+     3.11. "mdc" (Multi-Device Credential) Method
+     3.12. "uv" (User Verification) Method
    4.  Updated Authentication Method Reference Value
      4.1.  "tel" (Telephone Call) Method
    5.  Composing Authentication Method Reference Values
@@ -92,16 +93,17 @@ Table of Contents
      8.1.  Authentication Method References Registry
        8.1.1.  "app" Method
        8.1.2.  "bg" Method
-       8.1.3.  "sna" Method
-       8.1.4.  "email" Method
-       8.1.5.  "code" Method
-       8.1.6.  "url" Method
-       8.1.7.  "push" Method
-       8.1.8.  "facliv" Method
-       8.1.9.  "passkey" Method
-       8.1.10. "mdc" Method
-       8.1.11. "uv" Method
-       8.1.12. "tel" Method
+       8.1.3.  "dev" Method
+       8.1.4.  "sna" Method
+       8.1.5.  "email" Method
+       8.1.6.  "code" Method
+       8.1.7.  "url" Method
+       8.1.8.  "push" Method
+       8.1.9.  "facliv" Method
+       8.1.10. "passkey" Method
+       8.1.11. "mdc" Method
+       8.1.12. "uv" Method
+       8.1.13. "tel" Method
    9.  References
      9.1.  Normative References
      9.2.  Informative References
@@ -159,14 +161,19 @@ Table of Contents
 
    bg:
       Background Authentication (Silent network authentication of phone
-      number, device recognition, geo-location, etc.)
+      number, device recognition, etc.)
 
-      The "sna" value (Section 3.3) identifies one specific background
-      method and is a subset of this value.  Geo-location is separately
-      registered as "geo" and device recognition is within the scope of
-      "rba", both in [RFC8176].
+      The "dev" (Section 3.3) and "sna" (Section 3.4) values identify
+      specific background methods and are subsets of this value.
 
-3.3.  "sna" (Silent Network Authentication) Method
+3.3.  "dev" (Silent Device Recognition) Method
+
+   dev:
+      Silent Device Recognition.  Silent verification that a device used
+      is known to be associated with the user.  Device recognition is
+      within the scope of "rba" (risk-based authentication) [RFC8176].
+
+3.4.  "sna" (Silent Network Authentication) Method
 
    sna:
       Silent Network Authentication.  Confirmation by the mobile network
@@ -175,7 +182,7 @@ Table of Contents
       without any interaction with the user.  An example is the Number
       Verification API [CAMARA.NumberVerification].
 
-3.4.  "email" (E-mail Channel) Method
+3.5.  "email" (E-mail Channel) Method
 
    email:
       Use of e-mail as the channel by which an authentication
@@ -186,7 +193,7 @@ Table of Contents
       E-mail is not an acceptable channel for out-of-band authentication
       under Section 3.1.3.1 of [NIST.SP.800-63B-4].  See Section 6.
 
-3.5.  "code" (Code provided to and entered by user) Method
+3.6.  "code" (Code provided to and entered by user) Method
 
    code:
       Code provided to and entered by user
@@ -195,12 +202,12 @@ Table of Contents
       entered into the authentication session, as described in
       Section 3.1.3 of [NIST.SP.800-63B-4].
 
-3.6.  "url" (URL provided to and clicked on by user) Method
+3.7.  "url" (URL provided to and clicked on by user) Method
 
    url:
       URL provided to and clicked on by user
 
-3.7.  "push" (Push notification to mobile phone) Method
+3.8.  "push" (Push notification to mobile phone) Method
 
    push:
       Push notification to mobile phone
@@ -209,7 +216,7 @@ Table of Contents
       reaches an application on the user's device over a secondary
       channel, as described in Section 3.1.3 of [NIST.SP.800-63B-4].
 
-3.8.  "facliv" (Facial Liveness Check) Method
+3.9.  "facliv" (Facial Liveness Check) Method
 
    facliv:
       Determination that a facial image or video presented for
@@ -223,13 +230,13 @@ Table of Contents
       determination that the presented face is live.  Where both were
       performed, both values are included.
 
-3.9.  "passkey" (Passkey) Method
+3.10.  "passkey" (Passkey) Method
 
    passkey:
       A passkey, that is, a client-side discoverable credential as
       defined by [WebAuthn].
 
-3.10.  "mdc" (Multi-Device Credential) Method
+3.11.  "mdc" (Multi-Device Credential) Method
 
    mdc:
       Use of a multi-device credential as defined by [WebAuthn], that
@@ -247,7 +254,7 @@ Table of Contents
       The absence of this value does not indicate that a credential is a
       single-device credential.
 
-3.11.  "uv" (User Verification) Method
+3.12.  "uv" (User Verification) Method
 
    uv:
       User verification.  Local authorization of the authenticator by an
@@ -367,7 +374,18 @@ Table of Contents
 
    *  Specification Document(s): Section 3.2 of this specification
 
-8.1.3.  "sna" Method
+8.1.3.  "dev" Method
+
+   *  Authentication Method Reference Name: dev
+
+   *  Authentication Method Reference Description: Silent Device
+      Recognition
+
+   *  Change Controller: IETF
+
+   *  Specification Document(s): Section 3.3 of this specification
+
+8.1.4.  "sna" Method
 
    *  Authentication Method Reference Name: sna
 
@@ -376,9 +394,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.3 of this specification
+   *  Specification Document(s): Section 3.4 of this specification
 
-8.1.4.  "email" Method
+8.1.5.  "email" Method
 
    *  Authentication Method Reference Name: email
 
@@ -387,9 +405,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.4 of this specification
+   *  Specification Document(s): Section 3.5 of this specification
 
-8.1.5.  "code" Method
+8.1.6.  "code" Method
 
    *  Authentication Method Reference Name: code
 
@@ -398,9 +416,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.5 of this specification
+   *  Specification Document(s): Section 3.6 of this specification
 
-8.1.6.  "url" Method
+8.1.7.  "url" Method
 
    *  Authentication Method Reference Name: url
 
@@ -409,9 +427,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.6 of this specification
+   *  Specification Document(s): Section 3.7 of this specification
 
-8.1.7.  "push" Method
+8.1.8.  "push" Method
 
    *  Authentication Method Reference Name: push
 
@@ -420,9 +438,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.7 of this specification
+   *  Specification Document(s): Section 3.8 of this specification
 
-8.1.8.  "facliv" Method
+8.1.9.  "facliv" Method
 
    *  Authentication Method Reference Name: facliv
 
@@ -430,9 +448,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.8 of this specification
+   *  Specification Document(s): Section 3.9 of this specification
 
-8.1.9.  "passkey" Method
+8.1.10.  "passkey" Method
 
    *  Authentication Method Reference Name: passkey
 
@@ -440,9 +458,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.9 of this specification
+   *  Specification Document(s): Section 3.10 of this specification
 
-8.1.10.  "mdc" Method
+8.1.11.  "mdc" Method
 
    *  Authentication Method Reference Name: mdc
 
@@ -451,9 +469,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.10 of this specification
+   *  Specification Document(s): Section 3.11 of this specification
 
-8.1.11.  "uv" Method
+8.1.12.  "uv" Method
 
    *  Authentication Method Reference Name: uv
 
@@ -461,9 +479,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-   *  Specification Document(s): Section 3.11 of this specification
+   *  Specification Document(s): Section 3.12 of this specification
 
-8.1.12.  "tel" Method
+8.1.13.  "tel" Method
 
    *  Authentication Method Reference Name: tel
 
@@ -502,9 +520,9 @@ Table of Contents
    [I-D.skyfire-oauth-kyapay-token]
               Agarwal, A. and M. B. Jones, "KYAPay Token", Work in
               Progress, Internet-Draft, draft-skyfire-oauth-kyapay-
-              token-02, 1 October 2026,
+              token-04, 15 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-skyfire-
-              oauth-kyapay-token-02>.
+              oauth-kyapay-token-04>.
 
    [IANA.AMR] IANA, "Authentication Method Reference Values",
               <https://www.iana.org/assignments/authentication-method-
@@ -626,12 +644,19 @@ Appendix B.  Common Compositions
 
 Acknowledgments
 
-   We would like to thank Jean Diaconu, Max Gerber, and Rob Zagarella
-   for their contributions to the specification.
+   We would like to thank Jean Diaconu, Max Gerber, Bjorn Hjelm, and Rob
+   Zagarella for their contributions to the specification.
 
 Document History
 
    [[ to be removed by the RFC Editor before publication as an RFC ]]
+
+   -04
+
+   *  Fix #14: Added new "dev" (Silent Device Recognition) value.
+
+   *  Fix #15: Removed geolocation from "bg" (Background Authentication)
+      description.
 
    -03
 
